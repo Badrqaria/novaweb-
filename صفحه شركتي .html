@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بصمة ويب - النسخة النهائية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    /* خطوط وألوان */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #071122, #0b1a33);
+      color: #eaf3ff;
+      transition: all 0.5s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* القائمة */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b1a33;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-left { display: flex; gap: 15px; }
+    .nav-left a {
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+    .nav-left a:hover { background: #1e2b4d; }
+    .lang-btn {
+      background: #1e2b4d; padding: 8px 14px; border-radius: 5px; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .lang-btn:hover { background: #2e3c5a; }
+
+    /* الأقسام */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+      min-height: 80vh;
+      background-size: cover;
+      background-position: center;
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+    .section-title { font-size: 2.5em; margin-bottom: 30px; color: #ffdd57; }
+
+    /* خدماتنا */
+    .services { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
+    .service-card {
+      background: rgba(11,26,51,0.85); padding: 25px; border-radius: 12px;
+      width: 250px; transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .service-card:hover { transform: scale(1.08); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+
+    /* الفريق */
+    .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .team-member {
+      background: rgba(11,26,51,0.85); padding: 20px; border-radius: 12px;
+      width: 200px; transition: transform 0.4s;
+    }
+    .team-member:hover { transform: scale(1.08); }
+    .team-member img { width: 100%; border-radius: 50%; margin-bottom: 10px; }
+    .social-icons { margin-top: 8px; display: flex; justify-content: center; gap: 10px; }
+    .social-icons a { color: #ffdd57; transition: 0.3s; }
+    .social-icons a:hover { color: #e6c84c; }
+
+    /* نموذج التواصل */
+    .contact-form { max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 15px; }
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px; border-radius: 6px; border: none; outline: none;
+    }
+    .contact-form button {
+      padding: 14px; border: none; border-radius: 6px; background: #ffdd57; color: #071122;
+      font-weight: bold; cursor: pointer; transition: all 0.3s;
+    }
+    .contact-form button:hover { background: #e6c84c; }
+
+    /* معرض الأعمال */
+    .portfolio { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .portfolio img {
+      width: 250px; border-radius: 12px; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .portfolio img:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+
+    @media (max-width: 768px) {
+      .services, .team, .portfolio { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+      <a href="#portfolio" data-ar="أعمالنا" data-en="Portfolio">أعمالنا</a>
+      <a href="#team" data-ar="الفريق" data-en="Team">الفريق</a>
+      <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    </div>
+    <div class="lang-btn">EN</div>
+  </nav>
+
+  <!-- الرئيسية -->
+  <section id="home" style="background-image: url('https://via.placeholder.com/1600x800');">
+    <h1 class="section-title" data-ar="مرحباً بك في بصمة ويب" data-en="Welcome to NovaWeb">مرحباً بك في بصمة ويب</h1>
+    <p data-ar="نصمم صفحات وتطبيقات تقنية احترافية." data-en="We design professional web pages and apps.">
+      نصمم صفحات وتطبيقات تقنية احترافية.
+    </p>
+  </section>
+
+  <!-- خدماتنا -->
+  <section id="services" style="background: rgba(7,17,34,0.9);">
+    <h2 class="section-title" data-ar="خدماتنا" data-en="Services">خدماتنا</h2>
+    <div class="services">
+      <div class="service-card">
+        <h3 data-ar="تصميم مواقع" data-en="Web Design">تصميم مواقع</h3>
+        <p data-ar="صفحات ويب متجاوبة وسريعة." data-en="Responsive and fast web pages.">صفحات ويب متجاوبة وسريعة.</p>
+      </div>
+      <div class="service-card">
+        <h3 data-ar="تطبيقات" data-en="Apps">تطبيقات</h3>
+        <p data-ar="تطبيقات جوال مبتكرة." data-en="Innovative mobile apps.">تطبيقات جوال مبتكرة.</p>
+      </div>
+      <div class="service-card">
+        <h3 data-ar="استشارات" data-en="Consulting">استشارات</h3>
+        <p data-ar="نقدم استراتيجيات رقمية فعالة." data-en="Effective digital strategies.">نقدم استراتيجيات رقمية فعالة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- معرض الأعمال -->
+  <section id="portfolio" style="background: rgba(11,26,51,0.85);">
+    <h2 class="section-title" data-ar="أعمالنا" data-en="Portfolio">أعمالنا</h2>
+    <div class="portfolio">
+      <img src="https://via.placeholder.com/250" alt="عمل 1">
+      <img src="https://via.placeholder.com/250" alt="عمل 2">
+      <img src="https://via.placeholder.com/250" alt="عمل 3">
+    </div>
+  </section>
+
+  <!-- الفريق -->
+  <section id="team" style="background: rgba(7,17,34,0.9);">
+    <h2 class="section-title" data-ar="الفريق" data-en="Team">الفريق</h2>
+    <div class="team">
+      <div class="team-member">
+        <img src="https://via.placeholder.com/150" alt="عضو الفريق">
+        <h4 data-ar="أحمد" data-en="Ahmed">أحمد</h4>
+        <p data-ar="مصمم ويب" data-en="Web Designer">مصمم ويب</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="team-member">
+        <img src="https://via.placeholder.com/150" alt="عضو الفريق">
+        <h4 data-ar="سارة" data-en="Sara">سارة</h4>
+        <p data-ar="مطورة تطبيقات" data-en="App Developer">مطورة تطبيقات</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="team-member">
+        <img src="https://via.placeholder.com/150" alt="عضو الفريق">
+        <h4 data-ar="خالد" data-en="Khalid">خالد</h4>
+        <p data-ar="خبير تسويق" data-en="Marketing Expert">خبير تسويق</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نموذج التواصل -->
+  <section id="contact" style="background: rgba(11,26,51,0.85);">
+    <h2 class="section-title" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="الاسم" data-ar-placeholder="الاسم" data-en-placeholder="Name" required>
+      <input type="email" placeholder="البريد الإلكتروني" data-ar-placeholder="البريد الإلكتروني" data-en-placeholder="Email" required>
+      <textarea placeholder="رسالتك" data-ar-placeholder="رسالتك" data-en-placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit" data-ar="إرسال" data-en="Send">إرسال</button>
+    </form>
+  </section>
+
+  <script>
+    // تغيير اللغة
+    const langBtn = document.querySelector('.lang-btn');
+    let isEnglish = false;
+    langBtn.addEventListener('click', () => {
+      isEnglish = !isEnglish;
+      langBtn.textContent = isEnglish ? 'AR' : 'EN';
+      document.querySelectorAll('[data-ar]').forEach(el => el.textContent = isEnglish ? el.dataset.en : el.dataset.ar);
+      document.querySelectorAll('[data-ar-placeholder]').forEach(el => el.placeholder = isEnglish ? el.dataset.enPlaceholder : el.dataset.arPlaceholder);
+    });
+
+    // تأثير ظهور الأقسام
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
